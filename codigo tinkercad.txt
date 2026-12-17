@@ -1,0 +1,27 @@
+const int botones[4] = {2, 3, 4, 5};
+const int leds[4]    = {8, 9, 10, 11};
+
+bool estado[4]       = {false, false, false, false};
+bool ultimoBoton[4]  = {HIGH, HIGH, HIGH, HIGH};
+
+void setup() {
+  for (int i = 0; i < 4; i++) {
+    pinMode(botones[i], INPUT_PULLUP);
+    pinMode(leds[i], OUTPUT);
+    digitalWrite(leds[i], LOW);
+  }
+}
+
+void loop() {
+  for (int i = 0; i < 4; i++) {
+    bool lectura = digitalRead(botones[i]);
+
+    // detecta el momento en que se presiona (HIGH -> LOW)
+    if (ultimoBoton[i] == HIGH && lectura == LOW) {
+      estado[i] = !estado[i];
+      digitalWrite(leds[i], estado[i] ? HIGH : LOW);
+      delay(30); // antirrebote
+    }
+    ultimoBoton[i] = lectura;
+  }
+}
